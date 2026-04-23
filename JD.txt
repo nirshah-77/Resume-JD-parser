@@ -1,0 +1,8 @@
+Minimum qualifications:
+Currently pursuing a Bachelor's, Master's, or PhD degree in Computer Science, or a related technical field.
+Experience with one or more general purpose programming languages (e.g., Java, C/C++, Python, JavaScript, Go, etc.).
+
+Preferred qualifications:
+Penultimate academic year or returning to a degree program after completion of the internship.
+Experience programming in three or more of the following languages: C, C++, C#, Java, JavaScript, Kotlin, Go, Python, Typescript or similar.
+Experience with either web application development, Unix/Linux environments, mobile application development, distributed and parallel systems, machine learning, information retrieval, natural language processing, networking, developing large software systems, or security software development

@@ -1,0 +1,23 @@
+DevOps Intern-1 Position
+Location: Bengaluru
+Role Overview
+As a DevOps Intern at AIBound, you will help build and operate the cloud foundation behind our AI security
+platform. This role is ideal for someone who enjoys infrastructure, automation, reliability, and developer
+tooling, and wants to work close to production systems rather than only in isolated environments.
+What you will work on
+From a prestigious institute.
+● Support cloud infrastructure setup and automation across development and production environments
+● Help maintain CI/CD pipelines for services, internal tools, and platform releases
+● Work with containerized applications and Kubernetes-based deployments
+● Contribute to monitoring, logging, alerting, and operational dashboards
+● Assist with deployment validation, troubleshooting, and incident follow-through
+● Write small scripts and internal tools that improve platform reliability and team velocity
+What we are looking for
+● Good understanding of Linux, networking basics, and cloud fundamentals
+● Familiarity with Docker, containers, and the basics of Kubernetes
+● Comfort with scripting in Python, Bash, or a similar language
+● Interest in platform reliability, automation, and secure engineering practices
+Good to have
+● Exposure to GCP or another public cloud platform
+● Awareness of Terraform or infrastructure-as-code concepts
+● Basic familiarity with observability tools such as Prometheus, Grafana, or similar

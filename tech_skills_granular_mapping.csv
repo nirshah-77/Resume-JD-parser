@@ -1,0 +1,392 @@
+skill,domain,type
+airflow,Data Engineering & Big Data,Data Processing Framework
+algorithms,Software Engineering & Methods,Software Engineering Methodology / Concept
+amazon redshift,Data Engineering & Big Data,Data Warehouse
+android,Mobile Development,Mobile Platform
+angular,Frontend Development,Frontend Framework
+ansible,DevOps & Infrastructure,DevOps Tool
+apache,DevOps & Infrastructure,Web Server
+apache superset,Data Visualization & BI,BI / Visualization Tool
+api development,Backend Development & API,Development Practice
+api security,Cybersecurity,Security Practice
+asp.net,Backend Development & API,Web / Backend Framework
+aws,Cloud Computing,Cloud Platform
+aws security,Cybersecurity,Cloud Platform
+azure,Cloud Computing,Cloud Platform
+azure security,Cybersecurity,Cloud Platform
+azure synapse,Data Engineering & Big Data,Data Warehouse
+backbone.js,Frontend Development,Frontend Framework
+bash,DevOps & Infrastructure,Scripting Language
+bcrypt,Cybersecurity,Cryptography Library
+bgp,Networking,Network Protocol
+bigquery,Data Engineering & Big Data,Data Warehouse
+bitbucket,DevOps & Infrastructure,DevOps Tool
+bootstrap,Frontend Development,CSS / UI Framework
+burp suite,Cybersecurity,Security Tool
+c,Programming Languages,Programming Language
+c#,Backend Development & API,Programming Language
+c++,Programming Languages,Programming Language
+cassandra,Database,NoSQL / Special-purpose Database
+catboost,"AI, ML & Data Science",Data Science / ML Library
+cdp,Data Engineering & Big Data,Data Methodology / Concept
+ceh,Cybersecurity,Security Methodology / Concept
+cert,Cybersecurity,Methodology / Concept
+chef,DevOps & Infrastructure,DevOps Tool
+cipher,Cybersecurity,Cryptography Concept
+circleci,DevOps & Infrastructure,DevOps Tool
+cissp,Cybersecurity,Security Methodology / Concept
+clickhouse,Database,NoSQL / Special-purpose Database
+clojure,Programming Languages,Programming Language
+cloudflare,Cloud Computing,Cloud Platform
+cobol,Programming Languages,Programming Language
+cockroachdb,Database,Relational Database
+columnar storage,Database,Database Storage Concept
+compliance,Cybersecurity,Security Methodology / Concept
+computer architecture,Software Engineering & Methods,Software Engineering Methodology / Concept
+computer vision,"AI, ML & Data Science",AI / ML Methodology
+conceptual modeling,Data Engineering & Big Data,Data Methodology / Concept
+confluence,Software Engineering & Methods,Collaboration Tool
+cors,Cybersecurity,Web Security Standard
+couchdb,Database,NoSQL / Special-purpose Database
+csrf,Cybersecurity,Web Security Concept
+css,Frontend Development,Style Language
+cve,Cybersecurity,Security Methodology / Concept
+cyber threat intelligence,Cybersecurity,Security Methodology / Concept
+cybersecurity frameworks,Cybersecurity,Security Framework
+cypress,Software Engineering & Methods,Testing Framework
+d3.js,Data Visualization & BI,Data Visualization Library
+dart,Programming Languages,Programming Language
+data catalog,Data Engineering & Big Data,Data Methodology / Concept
+data dictionary,Data Engineering & Big Data,Data Methodology / Concept
+data governance,Data Engineering & Big Data,Data Methodology / Concept
+data lake,Data Engineering & Big Data,Data Methodology / Concept
+data lakehouse,Data Engineering & Big Data,Data Architecture Pattern
+data lineage,Data Engineering & Big Data,Data Methodology / Concept
+data mart,Data Engineering & Big Data,Data Methodology / Concept
+data mesh,Data Engineering & Big Data,Data Methodology / Concept
+data modeling,Data Engineering & Big Data,Data Methodology / Concept
+data privacy,Cybersecurity,Security Methodology / Concept
+data structures,Software Engineering & Methods,Software Engineering Methodology / Concept
+data vault,Data Engineering & Big Data,Data Modeling Methodology
+databricks,Data Engineering & Big Data,Data Tool
+databricks sql,Data Engineering & Big Data,Data Tool
+dax,Data Engineering & Big Data,Query / Data Language
+db2,Database,Relational Database
+dbt,Data Engineering & Big Data,Data Processing Framework
+ddos mitigation,Cybersecurity,Security Practice
+deep learning,"AI, ML & Data Science",AI / ML Methodology
+delta lake,Data Engineering & Big Data,Data Methodology / Concept
+design patterns,Software Engineering & Methods,Software Engineering Methodology / Concept
+devsecops,Cybersecurity,Security Methodology / Concept
+dhcp,Networking,Network Protocol
+digital forensics,Cybersecurity,Security Practice
+dimensional modeling,Data Engineering & Big Data,Data Methodology / Concept
+distributed systems,Software Engineering & Methods,Software Engineering Methodology / Concept
+django,Backend Development & API,Web / Backend Framework
+dlp,Cybersecurity,Security Tool
+dns,Networking,Network Protocol
+docker,DevOps & Infrastructure,DevOps Tool
+dotnet,Backend Development & API,Application Framework
+dwh architecture,Data Engineering & Big Data,Data Methodology / Concept
+dynamodb,Database,NoSQL / Special-purpose Database
+eclipse,Software Engineering & Methods,Development Tool
+eigrp,Networking,Network Protocol
+elasticsearch,Database,NoSQL / Special-purpose Database
+elixir,Programming Languages,Programming Language
+elt,Data Engineering & Big Data,Data Methodology / Concept
+ember.js,Frontend Development,Web / Backend Framework
+encryption,Cybersecurity,Security Methodology / Concept
+endpoint security,Cybersecurity,Security Practice
+enterprise data warehouse,Data Engineering & Big Data,Data Warehouse
+entity relationship diagram,Data Engineering & Big Data,Data Modeling Methodology
+er diagram,Data Engineering & Big Data,Data Methodology / Concept
+ethernet,Networking,Network Protocol
+ethical hacking,Cybersecurity,Security Methodology / Concept
+etl,Data Engineering & Big Data,Data Methodology / Concept
+event driven architecture,Software Engineering & Methods,Software Engineering Methodology / Concept
+express.js,Backend Development & API,Web / Backend Framework
+fastapi,Backend Development & API,Web / Backend Framework
+firebase,Backend Development & API,Backend-as-a-Service Platform
+firestore,Database,NoSQL / Special-purpose Database
+firewall,Cybersecurity,Network Security Tool
+flask,Backend Development & API,Web / Backend Framework
+flink,Data Engineering & Big Data,Data Processing Framework
+flutter,Mobile Development,Mobile Framework
+fortran,Programming Languages,Programming Language
+gcp,Cloud Computing,Cloud Platform
+gdpr,Cybersecurity,Security Methodology / Concept
+git,DevOps & Infrastructure,Version Control Tool
+github,DevOps & Infrastructure,DevOps Tool
+github actions,DevOps & Infrastructure,DevOps Tool
+gitlab,DevOps & Infrastructure,DevOps Tool
+gitlab ci/cd,DevOps & Infrastructure,DevOps Tool
+go,Programming Languages,Programming Language
+google bigquery,Data Engineering & Big Data,Data Warehouse
+google data studio,Data Visualization & BI,BI / Visualization Tool
+grafana,Data Visualization & BI,BI / Visualization Tool
+graphql,Backend Development & API,Application / Data Protocol
+gre,Networking,Network Protocol
+groovy,Programming Languages,Programming Language
+h2,Database,Relational Database
+hadoop,Data Engineering & Big Data,Data Processing Framework
+haskell,Programming Languages,Programming Language
+hbase,Database,NoSQL / Special-purpose Database
+helm,DevOps & Infrastructure,DevOps Tool
+hibernate,Backend Development & API,ORM Framework
+hipaa,Cybersecurity,Compliance Standard
+hive,Data Engineering & Big Data,Data Warehouse
+html,Frontend Development,Data / Markup Language
+html5,Frontend Development,Data / Markup Language
+http,Networking,Application / Data Protocol
+http/2,Networking,Application / Data Protocol
+http/3,Networking,Application / Data Protocol
+https,Networking,Application / Data Protocol
+hugging face,"AI, ML & Data Science",Data Science / ML Library
+iam,Cybersecurity,Security Methodology / Concept
+iceberg,Data Engineering & Big Data,Data Methodology / Concept
+icmp,Networking,Network Protocol
+ids,Cybersecurity,Network Security Tool
+incident response,Cybersecurity,Security Methodology / Concept
+influxdb,Database,NoSQL / Special-purpose Database
+informatica,Data Engineering & Big Data,Data Tool
+information security,Cybersecurity,Security Practice
+integration testing,Software Engineering & Methods,Software Engineering Methodology / Concept
+intellij,Software Engineering & Methods,Development Tool
+ios,Mobile Development,Mobile Operating System
+ips,Cybersecurity,Network Security Tool
+ipv4,Networking,Network Protocol
+ipv6,Networking,Network Protocol
+iso 27001,Cybersecurity,Security Methodology / Concept
+java,Programming Languages,Programming Language
+javascript,Programming Languages,Programming Language
+jenkins,DevOps & Infrastructure,DevOps Tool
+jest,Software Engineering & Methods,Testing Framework
+jira,Software Engineering & Methods,Project Management Tool
+jpa,Backend Development & API,ORM Framework
+jquery,Frontend Development,Frontend Library
+json,Backend Development & API,Data / Markup Language
+json schema,Backend Development & API,Utility / Data Library
+jsonld,Backend Development & API,Utility / Data Library
+jsonpath,Backend Development & API,Utility / Data Library
+junit,Software Engineering & Methods,Testing Framework
+jupyter,"AI, ML & Data Science",Development Tool
+jwt,Backend Development & API,Utility / Data Library
+kafka,Data Engineering & Big Data,Data Processing Framework
+kali linux,DevOps & Infrastructure,Operating System
+keras,"AI, ML & Data Science",Data Science / ML Library
+kimball methodology,Data Engineering & Big Data,Data Methodology / Concept
+kotlin,Programming Languages,Programming Language
+kotlin multiplatform,Mobile Development,Cross-Platform Framework
+ktor,Backend Development & API,Web / Backend Framework
+kubernetes,DevOps & Infrastructure,DevOps Tool
+laravel,Backend Development & API,Web / Backend Framework
+ldap,Networking,Application / Data Protocol
+less,Frontend Development,Style Language
+lightgbm,"AI, ML & Data Science",Data Science / ML Library
+linux,DevOps & Infrastructure,Operating System
+log analysis,Cybersecurity,Security Practice
+logical data model,Data Engineering & Big Data,Data Methodology / Concept
+looker,Data Visualization & BI,BI / Visualization Tool
+looker studio,Data Visualization & BI,BI / Visualization Tool
+machine learning,"AI, ML & Data Science",AI / ML Methodology
+malware analysis,Cybersecurity,Security Practice
+mariadb,Database,Relational Database
+material ui,Frontend Development,UI Component Framework
+matlab,"AI, ML & Data Science",Scientific Computing Tool
+matplotlib,Data Visualization & BI,Data Visualization Library
+mdx,Data Engineering & Big Data,Query / Data Language
+memcached,Database,NoSQL / Special-purpose Database
+metabase,Data Visualization & BI,BI / Visualization Tool
+metasploit,Cybersecurity,Security Tool
+mfa,Cybersecurity,Security Methodology / Concept
+microservices,Software Engineering & Methods,Software Architecture Pattern
+microsoft access,Database,Relational Database
+microsoft fabric,Data Engineering & Big Data,Data Warehouse
+microsoft power bi,Data Visualization & BI,BI / Visualization Tool
+mitre att&ck,Cybersecurity,Security Methodology / Concept
+mocha,Software Engineering & Methods,Testing Framework
+mongodb,Database,NoSQL / Special-purpose Database
+mpls,Networking,Network Protocol
+ms sql server,Database,Relational Database
+mysql,Database,Relational Database
+mysql workbench,Database,Database Management Tool
+nat,Networking,Protocol / Standard
+neo4j,Database,NoSQL / Special-purpose Database
+nessus,Cybersecurity,Security Tool
+nestjs,Backend Development & API,Web / Backend Framework
+netflow,Networking,Network Protocol
+network security,Cybersecurity,Security Practice
+networking,Networking,Networking Concept
+next.js,Frontend Development,Web / Backend Framework
+nfs,Networking,Network Protocol
+nginx,DevOps & Infrastructure,Web Server
+nist,Cybersecurity,Security Methodology / Concept
+nlp,"AI, ML & Data Science",AI / ML Methodology
+nltk,"AI, ML & Data Science",Data Science / ML Library
+nmap,Cybersecurity,Security Tool
+node.js,Backend Development & API,JavaScript Runtime
+normalization,Database,Data Methodology / Concept
+nosql,Database,Database Category
+numpy,"AI, ML & Data Science",Data Science / ML Library
+nuxt.js,Frontend Development,Web / Backend Framework
+oauth,Cybersecurity,Security Methodology / Concept
+oauth security,Cybersecurity,Security Methodology / Concept
+oauth2,Cybersecurity,Authentication Protocol
+objective-c,Programming Languages,Programming Language
+olap,Data Engineering & Big Data,Data Methodology / Concept
+opencv,"AI, ML & Data Science",Data Science / ML Library
+operating systems,DevOps & Infrastructure,Operating System
+oracle,Database,Relational Database
+oracle data warehouse,Data Engineering & Big Data,Data Warehouse
+ospf,Networking,Network Protocol
+owasp,Cybersecurity,Security Methodology / Concept
+packet analysis,Networking,Network Analysis Technique
+pandas,"AI, ML & Data Science",Data Science / ML Library
+password hashing,Cybersecurity,Security Practice
+pci dss,Cybersecurity,Security Methodology / Concept
+penetration testing,Cybersecurity,Security Methodology / Concept
+pentaho,Data Engineering & Big Data,Data Tool
+php,Backend Development & API,Programming Language
+physical data model,Data Engineering & Big Data,Data Methodology / Concept
+pki,Cybersecurity,Security Methodology / Concept
+plotly,Data Visualization & BI,Data Visualization Library
+plsql,Database,Query / Data Language
+postgresql,Database,Relational Database
+postman,Backend Development & API,Development Tool
+powershell,DevOps & Infrastructure,Scripting Language
+ppp,Networking,Network Protocol
+privilege escalation,Cybersecurity,Security Methodology / Concept
+prometheus,DevOps & Infrastructure,Monitoring Tool
+puppet,DevOps & Infrastructure,DevOps Tool
+pytest,Software Engineering & Methods,Testing Framework
+python,Programming Languages,Programming Language
+pytorch,"AI, ML & Data Science",Data Science / ML Library
+qlik sense,Data Visualization & BI,BI / Visualization Tool
+qliksense,Data Visualization & BI,BI / Visualization Tool
+qlikview,Data Visualization & BI,BI / Visualization Tool
+qos,Networking,Protocol / Standard
+r,"AI, ML & Data Science",Programming Language
+radius,Networking,Network Protocol
+ransomware defense,Cybersecurity,Security Practice
+react,Frontend Development,Frontend Framework
+react native,Mobile Development,Mobile Framework
+realm,Mobile Development,Mobile Database
+recharts,Data Visualization & BI,Data Visualization Library
+red teaming,Cybersecurity,Security Methodology / Concept
+redis,Database,NoSQL / Special-purpose Database
+redshift,Data Engineering & Big Data,Data Warehouse
+redux,Frontend Development,State Management Library
+rest,Backend Development & API,Application / Data Protocol
+rethinkdb,Database,NoSQL / Special-purpose Database
+reverse engineering,Cybersecurity,Security Practice
+risk assessment,Cybersecurity,Security Methodology / Concept
+routing protocols,Networking,Protocol / Standard
+ruby,Backend Development & API,Programming Language
+ruby on rails,Backend Development & API,Web / Backend Framework
+rust,Programming Languages,Programming Language
+sap hana,Database,Relational Database
+sass,Frontend Development,Style Language
+sast,Cybersecurity,Security Methodology / Concept
+sca,Cybersecurity,Security Methodology / Concept
+scala,Programming Languages,Programming Language
+scap,Cybersecurity,Security Methodology / Concept
+scikit-learn,"AI, ML & Data Science",Data Science / ML Library
+sdwan,Networking,Network Protocol
+seaborn,Data Visualization & BI,Data Visualization Library
+security architecture,Cybersecurity,Security Methodology / Concept
+security auditing,Cybersecurity,Security Methodology / Concept
+security information and event management,Cybersecurity,Security Tool
+selenium,Software Engineering & Methods,Testing Framework
+sftp,Networking,Application / Data Protocol
+shell,DevOps & Infrastructure,Scripting Language
+siem,Cybersecurity,Security Tool
+smb,Networking,Application / Data Protocol
+smtp,Networking,Application / Data Protocol
+snmp,Networking,Network Protocol
+snowflake,Data Engineering & Big Data,Data Warehouse
+snowflake schema,Data Engineering & Big Data,Data Warehouse
+soc,Cybersecurity,Security Tool
+social engineering,Cybersecurity,Security Attack Technique
+sockets,Networking,Network Programming Concept
+software composition analysis,Cybersecurity,Security Practice
+sonar,DevOps & Infrastructure,DevOps Tool
+spacy,"AI, ML & Data Science",Data Science / ML Library
+spanning tree protocol,Networking,Protocol / Standard
+spark,Data Engineering & Big Data,Data Processing Framework
+sparql,Data Engineering & Big Data,Query / Data Language
+splunk,Cybersecurity,Security Tool
+spring,Backend Development & API,Web / Backend Framework
+spring boot,Backend Development & API,Web / Backend Framework
+spring security,Cybersecurity,Security Framework
+sql,Database,Query / Data Language
+sql injection prevention,Cybersecurity,Security Practice
+sqlite,Database,Relational Database
+ssh,Networking,Application / Data Protocol
+ssis,Data Engineering & Big Data,Data Tool
+ssl,Cybersecurity,Application / Data Protocol
+star schema,Data Engineering & Big Data,Data Methodology / Concept
+static analysis,Cybersecurity,Code Analysis Practice
+storm,Data Engineering & Big Data,Data Processing Framework
+stp,Networking,Network Protocol
+subnetting,Networking,Protocol / Standard
+supabase,Backend Development & API,Backend-as-a-Service Platform
+svg,Frontend Development,Graphics / Markup Language
+swagger,Backend Development & API,Development Tool
+swift,Programming Languages,Programming Language
+swiftui,Mobile Development,Mobile UI Framework
+switching,Networking,Network Protocol
+system design,Software Engineering & Methods,Software Engineering Methodology / Concept
+tableau,Data Visualization & BI,BI / Visualization Tool
+tableau desktop,Data Visualization & BI,BI / Visualization Tool
+tableau prep,Data Visualization & BI,BI / Visualization Tool
+tableau server,Data Visualization & BI,BI / Visualization Tool
+tailwind,Frontend Development,CSS / UI Framework
+talend,Data Engineering & Big Data,Data Tool
+tcp,Networking,Network Protocol
+tcp/ip,Networking,Network Protocol
+tensorflow,"AI, ML & Data Science",Data Science / ML Library
+teradata,Data Engineering & Big Data,Data Warehouse
+terraform,DevOps & Infrastructure,DevOps Tool
+testng,Software Engineering & Methods,Testing Framework
+threat modeling,Cybersecurity,Security Methodology / Concept
+timescaledb,Database,Time-Series Database
+tls,Cybersecurity,Application / Data Protocol
+tls/ssl,Cybersecurity,Application / Data Protocol
+tokenization,Cybersecurity,Security Practice
+toml,General IT / Data Formats,Data / Markup Language
+transformers,"AI, ML & Data Science",Data Science / ML Library
+travis ci,DevOps & Infrastructure,DevOps Tool
+tsql,Database,Query / Data Language
+tunneling,Networking,Network Protocol
+typescript,Programming Languages,Programming Language
+udp,Networking,Network Protocol
+uml,Software Engineering & Methods,Software Engineering Methodology / Concept
+unit testing,Software Engineering & Methods,Software Engineering Methodology / Concept
+unix,DevOps & Infrastructure,Operating System
+vite,Frontend Development,Build Tool
+vlan,Networking,Network Protocol
+vmware nsx,Networking,Networking Tool
+vpn,Networking,Network Security Tool
+vscode,Software Engineering & Methods,Development Tool
+vue,Frontend Development,Web / Backend Framework
+vulnerability assessment,Cybersecurity,Security Methodology / Concept
+vulnerability management,Cybersecurity,Security Methodology / Concept
+vxlan,Networking,Network Protocol
+waf,Cybersecurity,Security Tool
+wan,Networking,Network Protocol
+web application security,Cybersecurity,Security Practice
+webpack,Frontend Development,Build Tool
+wifi,Networking,Network Protocol
+wireshark,Networking,Network Analysis Tool
+wsdl,Backend Development & API,Application / Data Protocol
+xgboost,"AI, ML & Data Science",Data Science / ML Library
+xhtml,Frontend Development,Data / Markup Language
+xml,General IT / Data Formats,Data / Markup Language
+xpath,General IT / Data Formats,Query / Data Language
+xquery,General IT / Data Formats,Query / Data Language
+xsd,General IT / Data Formats,Schema Language
+xslt,General IT / Data Formats,Data Transformation Language
+xss prevention,Cybersecurity,Security Practice
+yaml,General IT / Data Formats,Data / Markup Language
+zero trust,Cybersecurity,Security Methodology / Concept
+zero trust networking,Cybersecurity,Security Methodology / Concept
