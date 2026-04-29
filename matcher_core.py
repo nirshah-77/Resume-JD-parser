@@ -363,9 +363,18 @@ def build_summary(rows: list) -> dict:
         "req_matched_count"    : len(req_matched),
         "req_total_count"      : len(required_rows),
         "fit_score_pct"        : fit_pct,
-        "unmatched_skills"     : [
+        "completely_missing_skills": [
             {"skill": r["jd_skill"], "section": r["jd_section"]}
             for r in unmatched
+        ],
+        "skill_gaps": [
+            {
+                "missing": r["jd_skill"],
+                "candidate_has": r["matched_skill"],
+                "match_level": r["match_level"],
+                "section": r["jd_section"]
+            }
+            for r in rows if r["match_level"] in ("Domain", "Type")
         ],
         "required_rows"        : sorted(required_rows,  key=lambda x: -x["final_score"]),
         "preferred_rows"       : sorted(preferred_rows, key=lambda x: -x["final_score"]),

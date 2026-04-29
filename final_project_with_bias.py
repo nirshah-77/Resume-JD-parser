@@ -437,6 +437,21 @@ def print_report(rows, base_score, final_score, bias_logs, res_demo, jd_demo):
     _print_section(required_rows, "MATCH RESULTS -- REQUIRED SKILLS")
     _print_section(preferred_rows, "MATCH RESULTS -- PREFERRED SKILLS")
 
+    completely_missing = [r for r in rows if r["match_level"] == "None"]
+    skill_gaps = [r for r in rows if r["match_level"] in ("Domain", "Type")]
+
+    if completely_missing:
+        print("\n  -- 1. Completely Missing Skill List --")
+        for r in completely_missing:
+            tag = "[REQ]" if r["jd_section"] == "required" else "[PREF]"
+            print(f"    {tag} {r['jd_skill']}")
+
+    if skill_gaps:
+        print("\n  -- 2. Skill Gaps and Alternatives List --")
+        for r in skill_gaps:
+            tag = "[REQ]" if r["jd_section"] == "required" else "[PREF]"
+            print(f"    {tag} Missing: {r['jd_skill']} — Candidate Has: {r['matched_skill']} [{r['match_level']} Match]")
+
     print(f"\n{'=' * 80}\n  DEMOGRAPHIC & BIAS AUDIT\n{'=' * 80}")
     print(f"  [JD Needs] Cities     : {list(jd_demo['cities']) if jd_demo['cities'] else 'None'}")
     print(f"  [JD Needs] Top Uni?   : {'Yes' if jd_demo['requires_top_university'] else 'No'}")

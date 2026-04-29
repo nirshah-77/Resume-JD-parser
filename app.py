@@ -506,10 +506,16 @@ HTML = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Unmatched skills -->
-    <div class="card" id="unmatchedCard" style="display:none">
-      <h2>Skills NOT Found in Resume</h2>
-      <div class="unmatched-list" id="unmatchedList"></div>
+    <!-- Completely Missing skills -->
+    <div class="card" id="completelyMissingCard" style="display:none">
+      <h2>Completely Missing Skills (0.0 Score)</h2>
+      <div class="unmatched-list" id="completelyMissingList"></div>
+    </div>
+
+    <!-- Skill Gaps and Alternatives -->
+    <div class="card" id="skillGapsCard" style="display:none">
+      <h2>Skill Gaps and Alternatives</h2>
+      <div class="unmatched-list" id="skillGapsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
 
   </div><!-- /#results -->
@@ -631,13 +637,30 @@ HTML = r"""<!DOCTYPE html>
     fillTable('requiredBody',  s.required_rows);
     fillTable('preferredBody', s.preferred_rows);
 
-    // Unmatched
-    if (s.unmatched_skills.length > 0) {
-      const ul  = document.getElementById('unmatchedList');
-      document.getElementById('unmatchedCard').style.display = 'block';
-      ul.innerHTML = s.unmatched_skills.map(u =>
+    // Completely Missing
+    if (s.completely_missing_skills && s.completely_missing_skills.length > 0) {
+      const cml = document.getElementById('completelyMissingList');
+      document.getElementById('completelyMissingCard').style.display = 'block';
+      cml.innerHTML = s.completely_missing_skills.map(u =>
         `<span class="unmatched-chip ${u.section === 'required' ? 'chip-req' : 'chip-pref'}">${u.skill}</span>`
       ).join('');
+    } else {
+      document.getElementById('completelyMissingCard').style.display = 'none';
+    }
+
+    // Skill Gaps
+    if (s.skill_gaps && s.skill_gaps.length > 0) {
+      const sgl = document.getElementById('skillGapsList');
+      document.getElementById('skillGapsCard').style.display = 'block';
+      sgl.innerHTML = s.skill_gaps.map(g =>
+        `<div style="font-size:0.85rem; padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius);">
+           <span style="color: var(--muted);">Missing:</span> <strong>${g.missing}</strong> &mdash; 
+           <span style="color: var(--muted);">Candidate Has:</span> <strong>${g.candidate_has}</strong> 
+           <span class="level-pill level-${g.match_level}" style="margin-left: 8px;">${g.match_level} Match</span>
+         </div>`
+      ).join('');
+    } else {
+      document.getElementById('skillGapsCard').style.display = 'none';
     }
 
     document.getElementById('results').classList.add('visible');
@@ -709,4 +732,4 @@ def analyze():
 
 # ══════════════════════════════════════════════════════════════════════════════
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)
