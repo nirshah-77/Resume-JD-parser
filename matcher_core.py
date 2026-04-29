@@ -10,6 +10,8 @@ import re
 import csv
 import fitz          # PyMuPDF
 import spacy
+import os
+import pandas as pd
 from gliner import GLiNER
 from collections import defaultdict
 
@@ -18,7 +20,7 @@ GLINER_THRESHOLD = 0.4
 SCORE_DIRECT     = 1.0
 SCORE_DOMAIN     = 0.6
 SCORE_TYPE       = 0.3
-SECTION_WEIGHTS  = {"experience": 0.5, "projects": 0.3, "skills": 0.2}
+SECTION_WEIGHTS  = {"experience": 0.5, "projects": 0.3, "skills": 0.2, "background": 0.1}
 
 # ── Model loading (done once at import time) ─────────────────────────────────
 print("[matcher_core] Loading GLiNER & spaCy models…")
@@ -45,6 +47,62 @@ def load_ontology(csv_path: str):
             domain_to_type[domain].add(stype)
 
     return skill_to_domain, skill_to_type, domain_to_type
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 1.5. Demographic Data Loading
+# ═══════════════════════════════════════════════════════════════════════════════
+_BASE = os.path.dirname(os.path.abspath(__file__))
+CITIES_CSV      = os.path.join(_BASE, "upd_indian_cities.csv")
+UNIS_CSV        = os.path.join(_BASE, "upd_top_200_universities.csv")
+
+CITY_ALIASES = {
+    "bangalore": "bengaluru", "gurgaon": "gurugram", "bombay": "mumbai",
+    "calcutta": "kolkata", "madras": "chennai", "poona": "pune",
+    "trivandrum": "thiruvananthapuram", "mysuru": "mysore", "mangaluru": "mangalore"
+}
+
+def normalize_city(city_name):
+    c = str(city_name).lower().strip()
+    return CITY_ALIASES.get(c, c)
+
+def generate_university_aliases(raw_name):
+    aliases = set()
+    raw_name = str(raw_name).lower().strip()
+    aliases.add(raw_name)
+    if "-" in raw_name:
+        parts = [p.strip() for p in raw_name.split("-")]
+        for p in parts: aliases.add(p)
+        if len(parts) == 2:
+            left_words = parts[0].split()
+            if len(left_words) > 1:
+                city = " ".join(left_words[1:])
+                aliases.add(f"{parts[1]} {city}")
+                aliases.add(f"{parts[1]}, {city}")
+    if "," in raw_name:
+        aliases.add(raw_name.split(",")[0].strip())
+    return aliases
+
+TOP_UNIVERSITIES_DB = set()
+try:
+    uni_df = pd.read_csv(UNIS_CSV)
+    for uni_name in uni_df['name']:
+        TOP_UNIVERSITIES_DB.update(generate_university_aliases(uni_name))
+except Exception:
+    pass
+
+CITY_TO_STATE_DB = {}
+try:
+    loc_df = pd.read_csv(CITIES_CSV)
+    CITY_TO_STATE_DB = dict(zip(
+        loc_df['city'].astype(str).str.lower().str.strip(),
+        loc_df['state'].astype(str).str.lower().str.strip()
+    ))
+    for legacy, official in CITY_ALIASES.items():
+        if official in CITY_TO_STATE_DB:
+            CITY_TO_STATE_DB[legacy] = CITY_TO_STATE_DB[official]
+except Exception:
+    pass
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -90,8 +148,8 @@ def _is_direct_match(a: str, b: str) -> bool:
 # 3. JD Parser  (accepts raw text string, not a file path)
 # ═══════════════════════════════════════════════════════════════════════════════
 def _parse_jd_text(raw_text: str) -> dict:
-    sections = {"required": "", "preferred": ""}
-    current  = None
+    sections = {"required": "", "preferred": "", "background": ""}
+    current  = "background"
 
     for line in raw_text.splitlines():
         stripped   = line.strip()
@@ -141,14 +199,19 @@ def extract_jd_skills(jd_text: str, ontology_path: str) -> dict:
         "devops tool", "operating system", "version control system",
         "containerization technology", "orchestration tool", "monitoring tool",
         "scripting language", "cloud provider", "database", "networking concept",
-        "ci/cd tool", "infrastructure as code",
+        "ci/cd tool", "infrastructure as code", "city", "pedigree requirement"
     ]
 
-    results = {"required": {}, "preferred": {}}
+    results = {"required": {}, "preferred": {}, "background": {}}
+    jd_demographics = {"cities": set(), "requires_top_university": False}
+    pedigree_keywords = r"(top university|premier institute|tier 1|esteemed university|reputed institute|prestigious institute)"
 
     for sec_name, text_content in sections_text.items():
         if not text_content.strip():
             continue
+
+        if re.search(pedigree_keywords, text_content.lower()):
+            jd_demographics["requires_top_university"] = True
 
         entities = _model.predict_entities(text_content, labels, threshold=GLINER_THRESHOLD)
         seen     = set()
@@ -156,6 +219,14 @@ def extract_jd_skills(jd_text: str, ontology_path: str) -> dict:
         for ent in entities:
             raw  = ent["text"].strip()
             norm = _normalize(raw)
+            label = ent["label"].lower()
+
+            if label == "city":
+                jd_demographics["cities"].add(raw.title())
+                continue
+            elif label == "pedigree requirement":
+                jd_demographics["requires_top_university"] = True
+                continue
             if norm in seen:
                 continue
             seen.add(norm)
@@ -180,7 +251,7 @@ def extract_jd_skills(jd_text: str, ontology_path: str) -> dict:
             if not any(k != k2 and k in k2 for k2 in keys)
         }
 
-    return results
+    return results, jd_demographics
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -196,8 +267,8 @@ RESUME_STOP_SKILLS = {
 
 def _parse_resume_pdf(pdf_source) -> dict:
     """pdf_source: file path (str) OR bytes."""
-    sections = {"experience": "", "projects": "", "skills": ""}
-    current  = None
+    sections = {"experience": "", "projects": "", "skills": "", "background": ""}
+    current  = "background"
 
     if isinstance(pdf_source, (str,)):
         doc = fitz.open(pdf_source)
@@ -222,7 +293,7 @@ def _parse_resume_pdf(pdf_source) -> dict:
                     r"^(education|certifications|achievements|extracurricular|contact|links)\s*$",
                     cl,
                 ):
-                    current = None; continue
+                    current = "background"; continue
                 if current:
                     sections[current] += line.strip() + " "
 
@@ -243,11 +314,12 @@ def extract_resume_skills(pdf_source, ontology_path: str) -> dict:
         "machine learning concept", "ai model", "cloud platform", "cloud service",
         "devops tool", "version control system", "api protocol", "security protocol",
         "operating system", "ide", "python library", "machine learning framework",
-        "algorithm", "ai platform", "orm framework",
+        "algorithm", "ai platform", "orm framework", "city", "university"
     ]
 
     skill_section_score = defaultdict(float)
     skill_meta          = {}
+    resume_demographics = {"cities": set(), "universities": set()}
 
     for sec_name, text_content in sections_text.items():
         if not text_content.strip():
@@ -259,6 +331,14 @@ def extract_resume_skills(pdf_source, ontology_path: str) -> dict:
         for ent in entities:
             raw  = ent["text"].strip()
             norm = _normalize(raw)
+            label = ent["label"].lower()
+
+            if label == "city":
+                resume_demographics["cities"].add(raw.title())
+                continue
+            elif label == "university":
+                resume_demographics["universities"].add(raw.title())
+                continue
             doc  = _nlp(raw)
 
             is_valid   = any(t.pos_ in {"PROPN", "NOUN"} for t in doc)
@@ -281,10 +361,11 @@ def extract_resume_skills(pdf_source, ontology_path: str) -> dict:
                         "type"   : stype,
                     }
 
-    return {
+    resume_skills = {
         norm: {**meta, "section_score": skill_section_score[norm]}
         for norm, meta in skill_meta.items()
     }
+    return resume_skills, resume_demographics
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -294,8 +375,9 @@ def match_skills(jd_skills: dict, resume_skills: dict) -> list:
     rows = []
 
     all_jd = (
-        [(norm, meta, "required")  for norm, meta in jd_skills["required"].items()] +
-        [(norm, meta, "preferred") for norm, meta in jd_skills["preferred"].items()]
+        [(norm, meta, "required")  for norm, meta in jd_skills.get("required", {}).items()] +
+        [(norm, meta, "required")  for norm, meta in jd_skills.get("background", {}).items()] +
+        [(norm, meta, "preferred") for norm, meta in jd_skills.get("preferred", {}).items()]
     )
 
     for jd_norm, jd_meta, jd_section in all_jd:
@@ -379,3 +461,44 @@ def build_summary(rows: list) -> dict:
         "required_rows"        : sorted(required_rows,  key=lambda x: -x["final_score"]),
         "preferred_rows"       : sorted(preferred_rows, key=lambda x: -x["final_score"]),
     }
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 7. Demographic Bias Matcher
+# ═══════════════════════════════════════════════════════════════════════════════
+def check_demographics(jd_demo: dict, res_demo: dict) -> list:
+    bias_logs = []
+    
+    if jd_demo.get("requires_top_university"):
+        matched_uni = None
+        for u in res_demo.get("universities", []):
+            if u.lower().strip() in TOP_UNIVERSITIES_DB:
+                matched_uni = u
+                break
+        if matched_uni:
+            bias_logs.append(f"University Match: Found Top 200 University ({matched_uni.title()})")
+        else:
+            bias_logs.append("University Mismatch: JD requires Top 200 University, but none found in resume.")
+
+    jd_cities_pool = set(normalize_city(c) for c in jd_demo.get("cities", []))
+    candidate_cities = set(normalize_city(c) for c in res_demo.get("cities", []))
+
+    if jd_cities_pool:
+        if candidate_cities:
+            exact_matches = candidate_cities.intersection(jd_cities_pool)
+            if exact_matches:
+                matched_city = list(exact_matches)[0]
+                bias_logs.append(f"City Match: Candidate city ({matched_city.title()}) matched JD location.")
+            else:
+                candidate_states = {CITY_TO_STATE_DB.get(c) for c in candidate_cities if CITY_TO_STATE_DB.get(c)}
+                approved_jd_states = {CITY_TO_STATE_DB.get(c) for c in jd_cities_pool if CITY_TO_STATE_DB.get(c)}
+                state_matches = candidate_states.intersection(approved_jd_states)
+
+                if state_matches:
+                    matched_state = list(state_matches)[0]
+                    bias_logs.append(f"State Match: Candidate state ({matched_state.title()}) matched JD location.")
+                else:
+                    bias_logs.append("No Demographic Matched: Neither city nor state matched JD location.")
+        else:
+            bias_logs.append("No Demographic Matched: No cities found in candidate resume.")
+            
+    return bias_logs

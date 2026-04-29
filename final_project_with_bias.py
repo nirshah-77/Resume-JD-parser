@@ -397,26 +397,30 @@ def apply_demographic_scoring(resume_demo, jd_demo, current_score):
     jd_cities_pool = set(normalize_city(c) for c in jd_demo["cities"])
     candidate_cities = set(normalize_city(c) for c in resume_demo["cities"])
 
-    if jd_cities_pool and candidate_cities:
-        exact_matches = candidate_cities.intersection(jd_cities_pool)
+    if jd_cities_pool:
+        if candidate_cities:
+            exact_matches = candidate_cities.intersection(jd_cities_pool)
 
-        if exact_matches:
-            matched_city = list(exact_matches)[0]
-            final_score *= 1.02
-            scoring_log.append(f"Exact City Match: {matched_city.title()} (+2%)")
-        else:
-            candidate_states = {CITY_TO_STATE_DB.get(c) for c in candidate_cities if CITY_TO_STATE_DB.get(c)}
-            approved_jd_states = {CITY_TO_STATE_DB.get(c) for c in jd_cities_pool if CITY_TO_STATE_DB.get(c)}
-
-            state_matches = candidate_states.intersection(approved_jd_states)
-
-            if state_matches:
-                matched_state = list(state_matches)[0]
-                final_score *= 1.01
-                scoring_log.append(f"Regional State Match: {matched_state.title()} (+1%)")
+            if exact_matches:
+                matched_city = list(exact_matches)[0]
+                final_score *= 1.02
+                scoring_log.append(f"Exact City Match: {matched_city.title()} (+2%)")
             else:
-                final_score *= 0.09
-                scoring_log.append("Out of State Candidate (-1%)")
+                candidate_states = {CITY_TO_STATE_DB.get(c) for c in candidate_cities if CITY_TO_STATE_DB.get(c)}
+                approved_jd_states = {CITY_TO_STATE_DB.get(c) for c in jd_cities_pool if CITY_TO_STATE_DB.get(c)}
+
+                state_matches = candidate_states.intersection(approved_jd_states)
+
+                if state_matches:
+                    matched_state = list(state_matches)[0]
+                    final_score *= 1.01
+                    scoring_log.append(f"Regional State Match: {matched_state.title()} (+1%)")
+                else:
+                    final_score *= 0.09
+                    scoring_log.append("No Demographic Matched: Neither city nor state matched JD location. (-1%)")
+        else:
+            final_score *= 0.09
+            scoring_log.append("No Demographic Matched: No cities found in candidate resume. (-1%)")
 
     return min(final_score, 100.0), scoring_log
 
