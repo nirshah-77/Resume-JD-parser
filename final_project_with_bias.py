@@ -390,7 +390,7 @@ def apply_demographic_scoring(resume_demo, jd_demo, current_score):
             final_score *= 1.03
             scoring_log.append(f"Top 200 University Match: {matched_uni.title()} (+3%)")
         else:
-            final_score *= 0.09
+            final_score *= 0.99
             scoring_log.append("Failed JD requirement for Premier Institute (-1%)")
 
     # --- 2. MULTI-LOCATION SCORING ---
@@ -416,10 +416,10 @@ def apply_demographic_scoring(resume_demo, jd_demo, current_score):
                     final_score *= 1.01
                     scoring_log.append(f"Regional State Match: {matched_state.title()} (+1%)")
                 else:
-                    final_score *= 0.09
+                    final_score *= 0.99
                     scoring_log.append("No Demographic Matched: Neither city nor state matched JD location. (-1%)")
         else:
-            final_score *= 0.09
+            final_score *= 0.99
             scoring_log.append("No Demographic Matched: No cities found in candidate resume. (-1%)")
 
     return min(final_score, 100.0), scoring_log

@@ -465,8 +465,9 @@ def build_summary(rows: list) -> dict:
 # ═══════════════════════════════════════════════════════════════════════════════
 # 7. Demographic Bias Matcher
 # ═══════════════════════════════════════════════════════════════════════════════
-def check_demographics(jd_demo: dict, res_demo: dict) -> list:
+def check_demographics(jd_demo: dict, res_demo: dict) -> tuple:
     bias_logs = []
+    multiplier = 1.0
     
     if jd_demo.get("requires_top_university"):
         matched_uni = None
@@ -475,9 +476,11 @@ def check_demographics(jd_demo: dict, res_demo: dict) -> list:
                 matched_uni = u
                 break
         if matched_uni:
-            bias_logs.append(f"University Match: Found Top 200 University ({matched_uni.title()})")
+            multiplier *= 1.03
+            bias_logs.append(f"University Match: Found Top 200 University ({matched_uni.title()}) (+3%)")
         else:
-            bias_logs.append("University Mismatch: JD requires Top 200 University, but none found in resume.")
+            multiplier *= 0.99
+            bias_logs.append("University Mismatch: JD requires Top 200 University, but none found in resume. (-1%)")
 
     jd_cities_pool = set(normalize_city(c) for c in jd_demo.get("cities", []))
     candidate_cities = set(normalize_city(c) for c in res_demo.get("cities", []))
@@ -487,7 +490,8 @@ def check_demographics(jd_demo: dict, res_demo: dict) -> list:
             exact_matches = candidate_cities.intersection(jd_cities_pool)
             if exact_matches:
                 matched_city = list(exact_matches)[0]
-                bias_logs.append(f"City Match: Candidate city ({matched_city.title()}) matched JD location.")
+                multiplier *= 1.02
+                bias_logs.append(f"City Match: Candidate city ({matched_city.title()}) matched JD location. (+2%)")
             else:
                 candidate_states = {CITY_TO_STATE_DB.get(c) for c in candidate_cities if CITY_TO_STATE_DB.get(c)}
                 approved_jd_states = {CITY_TO_STATE_DB.get(c) for c in jd_cities_pool if CITY_TO_STATE_DB.get(c)}
@@ -495,10 +499,13 @@ def check_demographics(jd_demo: dict, res_demo: dict) -> list:
 
                 if state_matches:
                     matched_state = list(state_matches)[0]
-                    bias_logs.append(f"State Match: Candidate state ({matched_state.title()}) matched JD location.")
+                    multiplier *= 1.01
+                    bias_logs.append(f"State Match: Candidate state ({matched_state.title()}) matched JD location. (+1%)")
                 else:
-                    bias_logs.append("No Demographic Matched: Neither city nor state matched JD location.")
+                    multiplier *= 0.99
+                    bias_logs.append("No Demographic Matched: Neither city nor state matched JD location. (-1%)")
         else:
-            bias_logs.append("No Demographic Matched: No cities found in candidate resume.")
+            multiplier *= 0.99
+            bias_logs.append("No Demographic Matched: No cities found in candidate resume. (-1%)")
             
-    return bias_logs
+    return multiplier, bias_logs

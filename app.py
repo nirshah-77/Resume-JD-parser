@@ -508,7 +508,7 @@ HTML = r"""<!DOCTYPE html>
 
     <!-- Completely Missing skills -->
     <div class="card" id="completelyMissingCard" style="display:none">
-      <h2>Completely Missing Skills (0.0 Score)</h2>
+      <h2>Completely Missing Skills</h2>
       <div class="unmatched-list" id="completelyMissingList"></div>
     </div>
 
@@ -520,7 +520,7 @@ HTML = r"""<!DOCTYPE html>
 
     <!-- Demographic Bias Logs -->
     <div class="card" id="biasCard" style="display:none">
-      <h2>Demographic Bias Matcher</h2>
+      <h2>Bias Quantifier</h2>
       <div class="unmatched-list" id="biasList" style="display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
 
@@ -744,7 +744,11 @@ def analyze():
         # ── 4. Match & summarise ─────────────────────────────────────────────
         rows    = match_skills(jd_skills, resume_skills)
         summary = build_summary(rows)
-        summary["bias_logs"] = check_demographics(jd_demo, res_demo)
+        multiplier, bias_logs = check_demographics(jd_demo, res_demo)
+        
+        biased_score = summary["fit_score_pct"] * multiplier
+        summary["fit_score_pct"] = round(min(biased_score, 100.0), 1)
+        summary["bias_logs"] = bias_logs
 
         return jsonify({"summary": summary})
 
