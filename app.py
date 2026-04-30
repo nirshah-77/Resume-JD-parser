@@ -15,7 +15,7 @@ BASE_DIR      = os.path.dirname(os.path.abspath(__file__))
 ONTOLOGY_PATH = os.path.join(BASE_DIR, "tech_skills_granular_mapping.csv")
 
 # ── Lazy-import the heavy core so Flask starts quickly ──────────────────────
-from matcher_core import extract_jd_skills, extract_resume_skills, match_skills, build_summary
+from matcher_core import extract_jd_skills, extract_resume_skills, match_skills, build_summary, check_demographics
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024   # 16 MB upload limit
@@ -506,10 +506,22 @@ HTML = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Unmatched skills -->
-    <div class="card" id="unmatchedCard" style="display:none">
-      <h2>Skills NOT Found in Resume</h2>
-      <div class="unmatched-list" id="unmatchedList"></div>
+    <!-- Completely Missing skills -->
+    <div class="card" id="completelyMissingCard" style="display:none">
+      <h2>Completely Missing Skills</h2>
+      <div class="unmatched-list" id="completelyMissingList"></div>
+    </div>
+
+    <!-- Skill Gaps and Alternatives -->
+    <div class="card" id="skillGapsCard" style="display:none">
+      <h2>Skill Gaps and Alternatives</h2>
+      <div class="unmatched-list" id="skillGapsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- Demographic Bias Logs -->
+    <div class="card" id="biasCard" style="display:none">
+      <h2>Bias Quantifier</h2>
+      <div class="unmatched-list" id="biasList" style="display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
 
   </div><!-- /#results -->
@@ -631,13 +643,46 @@ HTML = r"""<!DOCTYPE html>
     fillTable('requiredBody',  s.required_rows);
     fillTable('preferredBody', s.preferred_rows);
 
-    // Unmatched
-    if (s.unmatched_skills.length > 0) {
-      const ul  = document.getElementById('unmatchedList');
-      document.getElementById('unmatchedCard').style.display = 'block';
-      ul.innerHTML = s.unmatched_skills.map(u =>
+    // Completely Missing
+    if (s.completely_missing_skills && s.completely_missing_skills.length > 0) {
+      const cml = document.getElementById('completelyMissingList');
+      document.getElementById('completelyMissingCard').style.display = 'block';
+      cml.innerHTML = s.completely_missing_skills.map(u =>
         `<span class="unmatched-chip ${u.section === 'required' ? 'chip-req' : 'chip-pref'}">${u.skill}</span>`
       ).join('');
+    } else {
+      document.getElementById('completelyMissingCard').style.display = 'none';
+    }
+
+    // Skill Gaps
+    if (s.skill_gaps && s.skill_gaps.length > 0) {
+      const sgl = document.getElementById('skillGapsList');
+      document.getElementById('skillGapsCard').style.display = 'block';
+      sgl.innerHTML = s.skill_gaps.map(g =>
+        `<div style="font-size:0.85rem; padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius);">
+           <span style="color: var(--muted);">Missing:</span> <strong>${g.missing}</strong> &mdash; 
+           <span style="color: var(--muted);">Candidate Has:</span> <strong>${g.candidate_has}</strong> 
+           <span class="level-pill level-${g.match_level}" style="margin-left: 8px;">${g.match_level} Match</span>
+         </div>`
+      ).join('');
+    } else {
+      document.getElementById('skillGapsCard').style.display = 'none';
+    }
+
+    // Bias Logs
+    if (s.bias_logs && s.bias_logs.length > 0) {
+      const bl = document.getElementById('biasList');
+      document.getElementById('biasCard').style.display = 'block';
+      bl.innerHTML = s.bias_logs.map(log => {
+        let color = 'var(--text)';
+        if (log.includes('Mismatch') || log.includes('No Demographic Matched')) color = 'var(--red)';
+        else if (log.includes('Match')) color = 'var(--green)';
+        return `<div style="font-size:0.85rem; padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); color: ${color}; font-weight: 500;">
+           ${log}
+         </div>`;
+      }).join('');
+    } else {
+      document.getElementById('biasCard').style.display = 'none';
     }
 
     document.getElementById('results').classList.add('visible');
@@ -693,12 +738,17 @@ def analyze():
         pdf_bytes = resume_file.read()
 
         # ── 3. Extract skills ────────────────────────────────────────────────
-        jd_skills     = extract_jd_skills(jd_text, ONTOLOGY_PATH)
-        resume_skills = extract_resume_skills(pdf_bytes, ONTOLOGY_PATH)
+        jd_skills, jd_demo     = extract_jd_skills(jd_text, ONTOLOGY_PATH)
+        resume_skills, res_demo = extract_resume_skills(pdf_bytes, ONTOLOGY_PATH)
 
         # ── 4. Match & summarise ─────────────────────────────────────────────
         rows    = match_skills(jd_skills, resume_skills)
         summary = build_summary(rows)
+        multiplier, bias_logs = check_demographics(jd_demo, res_demo)
+        
+        biased_score = summary["fit_score_pct"] * multiplier
+        summary["fit_score_pct"] = round(min(biased_score, 100.0), 1)
+        summary["bias_logs"] = bias_logs
 
         return jsonify({"summary": summary})
 
@@ -709,4 +759,4 @@ def analyze():
 
 # ══════════════════════════════════════════════════════════════════════════════
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)

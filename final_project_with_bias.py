@@ -390,33 +390,37 @@ def apply_demographic_scoring(resume_demo, jd_demo, current_score):
             final_score *= 1.03
             scoring_log.append(f"Top 200 University Match: {matched_uni.title()} (+3%)")
         else:
-            final_score *= 0.09
+            final_score *= 0.99
             scoring_log.append("Failed JD requirement for Premier Institute (-1%)")
 
     # --- 2. MULTI-LOCATION SCORING ---
     jd_cities_pool = set(normalize_city(c) for c in jd_demo["cities"])
     candidate_cities = set(normalize_city(c) for c in resume_demo["cities"])
 
-    if jd_cities_pool and candidate_cities:
-        exact_matches = candidate_cities.intersection(jd_cities_pool)
+    if jd_cities_pool:
+        if candidate_cities:
+            exact_matches = candidate_cities.intersection(jd_cities_pool)
 
-        if exact_matches:
-            matched_city = list(exact_matches)[0]
-            final_score *= 1.02
-            scoring_log.append(f"Exact City Match: {matched_city.title()} (+2%)")
-        else:
-            candidate_states = {CITY_TO_STATE_DB.get(c) for c in candidate_cities if CITY_TO_STATE_DB.get(c)}
-            approved_jd_states = {CITY_TO_STATE_DB.get(c) for c in jd_cities_pool if CITY_TO_STATE_DB.get(c)}
-
-            state_matches = candidate_states.intersection(approved_jd_states)
-
-            if state_matches:
-                matched_state = list(state_matches)[0]
-                final_score *= 1.01
-                scoring_log.append(f"Regional State Match: {matched_state.title()} (+1%)")
+            if exact_matches:
+                matched_city = list(exact_matches)[0]
+                final_score *= 1.02
+                scoring_log.append(f"Exact City Match: {matched_city.title()} (+2%)")
             else:
-                final_score *= 0.09
-                scoring_log.append("Out of State Candidate (-1%)")
+                candidate_states = {CITY_TO_STATE_DB.get(c) for c in candidate_cities if CITY_TO_STATE_DB.get(c)}
+                approved_jd_states = {CITY_TO_STATE_DB.get(c) for c in jd_cities_pool if CITY_TO_STATE_DB.get(c)}
+
+                state_matches = candidate_states.intersection(approved_jd_states)
+
+                if state_matches:
+                    matched_state = list(state_matches)[0]
+                    final_score *= 1.01
+                    scoring_log.append(f"Regional State Match: {matched_state.title()} (+1%)")
+                else:
+                    final_score *= 0.99
+                    scoring_log.append("No Demographic Matched: Neither city nor state matched JD location. (-1%)")
+        else:
+            final_score *= 0.99
+            scoring_log.append("No Demographic Matched: No cities found in candidate resume. (-1%)")
 
     return min(final_score, 100.0), scoring_log
 
@@ -436,6 +440,21 @@ def print_report(rows, base_score, final_score, bias_logs, res_demo, jd_demo):
 
     _print_section(required_rows, "MATCH RESULTS -- REQUIRED SKILLS")
     _print_section(preferred_rows, "MATCH RESULTS -- PREFERRED SKILLS")
+
+    completely_missing = [r for r in rows if r["match_level"] == "None"]
+    skill_gaps = [r for r in rows if r["match_level"] in ("Domain", "Type")]
+
+    if completely_missing:
+        print("\n  -- 1. Completely Missing Skill List --")
+        for r in completely_missing:
+            tag = "[REQ]" if r["jd_section"] == "required" else "[PREF]"
+            print(f"    {tag} {r['jd_skill']}")
+
+    if skill_gaps:
+        print("\n  -- 2. Skill Gaps and Alternatives List --")
+        for r in skill_gaps:
+            tag = "[REQ]" if r["jd_section"] == "required" else "[PREF]"
+            print(f"    {tag} Missing: {r['jd_skill']} — Candidate Has: {r['matched_skill']} [{r['match_level']} Match]")
 
     print(f"\n{'=' * 80}\n  DEMOGRAPHIC & BIAS AUDIT\n{'=' * 80}")
     print(f"  [JD Needs] Cities     : {list(jd_demo['cities']) if jd_demo['cities'] else 'None'}")

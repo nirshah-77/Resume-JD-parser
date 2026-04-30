@@ -490,11 +490,21 @@ def print_report(rows):
           " / " + str(len(required_rows)))
     print("  Overall fit score        : " + str(round(fit_pct, 1)) + "%")
 
-    if unmatched:
-        print("\n  -- Skills NOT found in resume --")
-        for r in unmatched:
+    completely_missing = [r for r in rows if r["match_level"] == "None"]
+    skill_gaps = [r for r in rows if r["match_level"] in ("Domain", "Type")]
+
+    if completely_missing:
+        print("\n  -- 1. Completely Missing Skill List --")
+        for r in completely_missing:
             tag = "[REQ]" if r["jd_section"] == "required" else "[PREF]"
-            print("    " + tag + " " + r["jd_skill"])
+            print(f"    {tag} {r['jd_skill']}")
+
+    if skill_gaps:
+        print("\n  -- 2. Skill Gaps and Alternatives List --")
+        for r in skill_gaps:
+            tag = "[REQ]" if r["jd_section"] == "required" else "[PREF]"
+            print(f"    {tag} Missing: {r['jd_skill']} — Candidate Has: {r['matched_skill']} [{r['match_level']} Match]")
+            
     print()
 
 
